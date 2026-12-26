@@ -87,77 +87,149 @@
 
                         <thead>
                             <tr>
-                                <th>Age</th>
-                                <th>Job</th>
-                                <th>Marital</th>
-                                <th>Education</th>
-                                <th>Balance</th>
-                                <th>Housing</th>
-                                <th>Loan</th>
-                                <th>Duration</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             <tr>
-                                <td><input type="number" placeholder="35"></td>
 
+                                <!-- Age -->
                                 <td>
-                                    <select>
+                                    <input type="number" id="age" name="age" placeholder="35" min="18" required>
+                                </td>
+
+                                <!-- Job -->
+                                <td>
+                                    <select id="job" name="job" required>
                                         <option value="">Select</option>
-                                        <option>admin.</option>
-                                        <option>technician</option>
-                                        <option>services</option>
-                                        <option>management</option>
-                                        <option>retired</option>
-                                        <option>blue-collar</option>
-                                        <option>unemployed</option>
-                                        <option>entrepreneur</option>
-                                        <option>housemaid</option>
-                                        <option>student</option>
-                                        <option>self-employed</option>
-                                        <option>unknown</option>
+                                        <option value="admin.">admin.</option>
+                                        <option value="technician">technician</option>
+                                        <option value="services">services</option>
+                                        <option value="management">management</option>
+                                        <option value="retired">retired</option>
+                                        <option value="blue-collar">blue-collar</option>
+                                        <option value="unemployed">unemployed</option>
+                                        <option value="entrepreneur">entrepreneur</option>
+                                        <option value="housemaid">housemaid</option>
+                                        <option value="student">student</option>
+                                        <option value="self-employed">self-employed</option>
+                                        <option value="unknown">unknown</option>
                                     </select>
                                 </td>
 
+                                <!-- Marital -->
                                 <td>
-                                    <select>
+                                    <select id="marital" name="marital" required>
                                         <option value="">Select</option>
-                                        <option>married</option>
-                                        <option>single</option>
-                                        <option>divorced</option>
+                                        <option value="married">married</option>
+                                        <option value="single">single</option>
+                                        <option value="divorced">divorced</option>
                                     </select>
                                 </td>
 
+                                <!-- Education -->
                                 <td>
-                                    <select>
+                                    <select id="education" name="education" required>
                                         <option value="">Select</option>
-                                        <option>primary</option>
-                                        <option>secondary</option>
-                                        <option>tertiary</option>
-                                        <option>unknown</option>
+                                        <option value="primary">primary</option>
+                                        <option value="secondary">secondary</option>
+                                        <option value="tertiary">tertiary</option>
+                                        <option value="unknown">unknown</option>
                                     </select>
                                 </td>
 
-                                <td><input type="number" placeholder="1500"></td>
-
+                                <!-- Default -->
                                 <td>
-                                    <select>
+                                    <select id="default" name="default" required>
                                         <option value="">Select</option>
-                                        <option>yes</option>
-                                        <option>no</option>
+                                        <option value="yes">yes</option>
+                                        <option value="no">no</option>
                                     </select>
                                 </td>
 
+                                <!-- Balance -->
                                 <td>
-                                    <select>
+                                    <input type="number" id="balance" name="balance" placeholder="1500" required>
+                                </td>
+
+                                <!-- Housing -->
+                                <td>
+                                    <select id="housing" name="housing" required>
                                         <option value="">Select</option>
-                                        <option>yes</option>
-                                        <option>no</option>
+                                        <option value="yes">yes</option>
+                                        <option value="no">no</option>
                                     </select>
                                 </td>
 
-                                <td><input type="number" placeholder="200"></td>
+                                <!-- Loan -->
+                                <td>
+                                    <select id="loan" name="loan" required>
+                                        <option value="">Select</option>
+                                        <option value="yes">yes</option>
+                                        <option value="no">no</option>
+                                    </select>
+                                </td>
+
+                                <!-- Contact -->
+                                <td>
+                                    <select id="contact" name="contact" required>
+                                        <option value="">Select</option>
+                                        <option value="cellular">cellular</option>
+                                        <option value="telephone">telephone</option>
+                                        <option value="unknown">unknown</option>
+                                    </select>
+                                </td>
+
+                                <!-- Day -->
+                                <td>
+                                    <input type="number" id="day" name="day" placeholder="15" min="1" max="31" required>
+                                </td>
+
+                                <!-- Month -->
+                                <td>
+                                    <select id="month" name="month" required>
+                                        <option value="">Select</option>
+                                        <option value="jan">jan</option>
+                                        <option value="feb">feb</option>
+                                        <option value="mar">mar</option>
+                                        <option value="apr">apr</option>
+                                        <option value="may">may</option>
+                                        <option value="jun">jun</option>
+                                        <option value="jul">jul</option>
+                                        <option value="aug">aug</option>
+                                        <option value="sep">sep</option>
+                                        <option value="oct">oct</option>
+                                        <option value="nov">nov</option>
+                                        <option value="dec">dec</option>
+                                    </select>
+                                </td>
+
+                                <!-- Campaign -->
+                                <td>
+                                    <input type="number" id="campaign" name="campaign" placeholder="1" min="1" required>
+                                </td>
+
+                                <!-- Pdays -->
+                                <td>
+                                    <input type="number" id="pdays" name="pdays" placeholder="-1" min="-1" required>
+                                </td>
+
+                                <!-- Previous -->
+                                <td>
+                                    <input type="number" id="previous" name="previous" placeholder="0" min="0" required>
+                                </td>
+
+                                <!-- Poutcome -->
+                                <td>
+                                    <select id="poutcome" name="poutcome" required>
+                                        <option value="">Select</option>
+                                        <option value="success">success</option>
+                                        <option value="failure">failure</option>
+                                        <option value="other">other</option>
+                                        <option value="unknown">unknown</option>
+                                    </select>
+                                </td>
+
                             </tr>
                         </tbody>
 
@@ -255,25 +327,9 @@
                 <div class="table-wrapper">
                     <table class="dataset-table">
 
-                        <thead>
+                        <thead id="dataset-header">
                             <tr>
-                                <th>#</th>
-                                <th>Age</th>
-                                <th>Job</th>
-                                <th>Marital</th>
-                                <th>Education</th>
-                                <th>Default</th>
-                                <th>Balance</th>
-                                <th>Housing</th>
-                                <th>Loan</th>
-                                <th>Contact</th>
-                                <th>Day</th>
-                                <th>Month</th>
-                                <th>Campaign</th>
-                                <th>Pdays</th>
-                                <th>Previous</th>
-                                <th>Poutcome</th>
-                                <th>Target (y)</th>
+
                             </tr>
                         </thead>
 
