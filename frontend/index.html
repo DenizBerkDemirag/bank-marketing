@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bank Marketing Prediction</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">B</span>
+            <h2>Bank<span>Predict</span></h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="#prediction">Prediction</a>
+            <a href="#dataset">Dataset</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Model Ready
+        </div>
+    </nav>
+
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Header -->
+        <section class="hero">
+            <div>
+                <p class="section-label">MACHINE LEARNING PROJECT</p>
+
+                <h1>Bank Marketing<br>
+                    <span>Prediction Dashboard</span>
+                </h1>
+
+                <p class="hero-description">
+                    Predict whether a customer will subscribe to a
+                    term deposit using machine learning.
+                </p>
+            </div>
+
+            <div class="hero-card">
+                <span class="hero-card-label">MODEL</span>
+                <h3>XGBoost Classifier</h3>
+                <p>Customer Subscription Prediction</p>
+            </div>
+        </section>
+
+
+        <!-- Prediction Section -->
+        <section class="section" id="prediction">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">MODEL INFERENCE</p>
+                    <h2>Customer Prediction</h2>
+                    <p>Enter customer information to generate a prediction.</p>
+                </div>
+            </div>
+
+
+            <!-- Input Table -->
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Customer Information</h3>
+                        <p>Input features for the prediction model</p>
+                    </div>
+
+                    <span class="feature-count">Customer Data</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="input-table">
+
+                        <thead>
+                            <tr>
+                                <th>Age</th>
+                                <th>Job</th>
+                                <th>Marital</th>
+                                <th>Education</th>
+                                <th>Balance</th>
+                                <th>Housing</th>
+                                <th>Loan</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td><input type="number" placeholder="35"></td>
+
+                                <td>
+                                    <select>
+                                        <option value="">Select</option>
+                                        <option>admin.</option>
+                                        <option>technician</option>
+                                        <option>services</option>
+                                        <option>management</option>
+                                        <option>retired</option>
+                                        <option>blue-collar</option>
+                                        <option>unemployed</option>
+                                        <option>entrepreneur</option>
+                                        <option>housemaid</option>
+                                        <option>student</option>
+                                        <option>self-employed</option>
+                                        <option>unknown</option>
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <select>
+                                        <option value="">Select</option>
+                                        <option>married</option>
+                                        <option>single</option>
+                                        <option>divorced</option>
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <select>
+                                        <option value="">Select</option>
+                                        <option>primary</option>
+                                        <option>secondary</option>
+                                        <option>tertiary</option>
+                                        <option>unknown</option>
+                                    </select>
+                                </td>
+
+                                <td><input type="number" placeholder="1500"></td>
+
+                                <td>
+                                    <select>
+                                        <option value="">Select</option>
+                                        <option>yes</option>
+                                        <option>no</option>
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <select>
+                                        <option value="">Select</option>
+                                        <option>yes</option>
+                                        <option>no</option>
+                                    </select>
+                                </td>
+
+                                <td><input type="number" placeholder="200"></td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <div class="prediction-actions">
+                    <p>Fill in the customer information before prediction.</p>
+
+                    <button id="predict-btn" class="predict-btn">
+                        Predict Customer
+                        <span>→</span>
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- Prediction Result -->
+            <div class="result-panel" id="result">
+
+                <div class="result-icon">✦</div>
+
+                <div>
+                    <p class="result-label">PREDICTION RESULT</p>
+                    <h3>Waiting for prediction</h3>
+                    <p>The model prediction will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Dataset Section -->
+        <section class="section" id="dataset">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">TRAINING DATA</p>
+                    <h2>Dataset Overview</h2>
+                    <p>
+                        Explore the customer records used to train
+                        the machine learning model.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- Dataset Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Records</p>
+                    <h3 id="total-records">45,211</h3>
+                    <span>Customer observations</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Features</p>
+                    <h3>16</h3>
+                    <span>Input variables</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Target Variable</p>
+                    <h3>y</h3>
+                    <span>Term deposit subscription</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Model</p>
+                    <h3>XGBoost</h3>
+                    <span>Classification algorithm</span>
+                </div>
+
+            </div>
+
+
+            <!-- Dataset Table -->
+            <div class="panel dataset-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Customer Dataset</h3>
+                        <p>Training dataset records</p>
+                    </div>
+
+                    <div class="table-search">
+                        <input type="text" id="search-input" placeholder="Search records...">
+                    </div>
+                </div>
+
+
+                <div class="table-wrapper">
+                    <table class="dataset-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Age</th>
+                                <th>Job</th>
+                                <th>Marital</th>
+                                <th>Education</th>
+                                <th>Balance</th>
+                                <th>Housing</th>
+                                <th>Loan</th>
+                                <th>Duration</th>
+                                <th>Campaign</th>
+                                <th>Target</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="dataset-body">
+
+                            <tr>
+                                <td>1</td>
+                                <td>30</td>
+                                <td>management</td>
+                                <td>married</td>
+                                <td>tertiary</td>
+                                <td>1787</td>
+                                <td>yes</td>
+                                <td>no</td>
+                                <td>79</td>
+                                <td>1</td>
+                                <td><span class="tag negative">No</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>33</td>
+                                <td>technician</td>
+                                <td>married</td>
+                                <td>secondary</td>
+                                <td>4789</td>
+                                <td>yes</td>
+                                <td>yes</td>
+                                <td>220</td>
+                                <td>1</td>
+                                <td><span class="tag positive">Yes</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>35</td>
+                                <td>blue-collar</td>
+                                <td>single</td>
+                                <td>secondary</td>
+                                <td>1350</td>
+                                <td>yes</td>
+                                <td>no</td>
+                                <td>185</td>
+                                <td>1</td>
+                                <td><span class="tag negative">No</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+
+                <div class="table-footer">
+                    <p>Showing sample records from the training dataset.</p>
+                    <div class="pagination">
+                        <button disabled>Previous</button>
+                        <span>1</span>
+                        <button>Next</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <h2>About This Project</h2>
+
+            <p>
+                This project uses machine learning techniques to
+                predict customer subscription behavior in bank
+                marketing campaigns. The prediction service is
+                powered by a trained classification model and
+                integrated with a FastAPI backend.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>BankPredict | Machine Learning Project</p>
+        <p>Built with Python, FastAPI, HTML, CSS and JavaScript</p>
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
