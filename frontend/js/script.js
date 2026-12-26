@@ -6,32 +6,6 @@ async function loadData(page = 1) {
 
     const result = await response.json();
 
-    const inputTable = document.querySelector(".input-table thead tr");
-
-    if (inputTable.children.length === 0) {
-      result.columns.forEach((column) => {
-        if (column === "duration") return; // Skip the 'duration' column
-        const th = document.createElement("th");
-        th.textContent = column;
-        inputTable.appendChild(th);
-      });
-    }
-
-    const datasetHeader = document.querySelector("#dataset-header tr");
-
-    if (datasetHeader.children.length === 0) {
-      const idHeader = document.createElement("th");
-      idHeader.textContent = "ID";
-      datasetHeader.appendChild(idHeader);
-
-      result.columns.forEach((column) => {
-        if (column === "duration") return; // Skip the 'duration' column
-        const th = document.createElement("th");
-        th.textContent = column;
-        datasetHeader.appendChild(th);
-      });
-    }
-
     currentPage = result.page;
     totalPages = result.total_pages;
 
@@ -70,6 +44,32 @@ async function loadData(page = 1) {
 
       tableBody.appendChild(tr);
     });
+
+    const inputTable = document.querySelector(".input-table thead tr");
+
+    if (inputTable.children.length === 0) {
+      result.columns.forEach((column) => {
+        if (column === "duration") return; // Skip the 'duration' column
+        const th = document.createElement("th");
+        th.textContent = column;
+        inputTable.appendChild(th);
+      });
+    }
+
+    const datasetHeader = document.querySelector("#dataset-header tr");
+
+    if (datasetHeader.children.length === 0) {
+      const idHeader = document.createElement("th");
+      idHeader.textContent = "ID";
+      datasetHeader.appendChild(idHeader);
+
+      result.columns.forEach((column) => {
+        if (column === "duration") return; // Skip the 'duration' column
+        const th = document.createElement("th");
+        th.textContent = column;
+        datasetHeader.appendChild(th);
+      });
+    }
   } catch (error) {
     console.error("Error loading data:", error);
   }
