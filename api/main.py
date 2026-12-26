@@ -4,13 +4,13 @@ import pandas as pd
 
 app = FastAPI()
 
-app.add.middleware(CORSMiddleware,
+app.add_middleware(CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-DATA_PATH = "data/bank-full.csv"
+DATA_PATH = "data/raw/bank-full.csv"
 df = pd.read_csv(DATA_PATH, sep=";")
 
 @app.get("/dataset")
