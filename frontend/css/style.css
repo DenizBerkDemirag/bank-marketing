@@ -419,27 +419,27 @@ tbody tr:hover {
 .pagination {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
 }
 
 .pagination button {
-  padding: 8px 12px;
-  border: 1px solid #e2e8f0;
+  padding: 9px 16px;
+  border: 1px solid #dbe2ea;
   background: white;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 12px;
 }
 
 .pagination button:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .pagination span {
   font-size: 13px;
-  color: #2563eb;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 /* About */

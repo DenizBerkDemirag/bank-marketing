@@ -6,6 +6,15 @@ async function loadData(page = 1) {
 
     const result = await response.json();
 
+    currentPage = result.page;
+    totalPages = result.total_pages;
+
+    document.querySelector("#page-info").textContent =
+      `Page ${currentPage} / ${totalPages}`;
+
+    document.querySelector("#next-btn").disabled = currentPage >= totalPages;
+    document.querySelector("#prev-btn").disabled = currentPage === 1;
+
     const tableBody = document.querySelector("#dataset-body");
 
     tableBody.innerHTML = "";
@@ -41,3 +50,15 @@ async function loadData(page = 1) {
 }
 
 loadData();
+
+document.querySelector("#prev-btn").addEventListener("click", () => {
+  if (currentPage > 1) {
+    loadData(currentPage - 1);
+  }
+});
+
+document.querySelector("#next-btn").addEventListener("click", () => {
+  if (currentPage < totalPages) {
+    loadData(currentPage + 1);
+  }
+});
