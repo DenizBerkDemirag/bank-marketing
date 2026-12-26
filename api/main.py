@@ -11,13 +11,13 @@ app.add.middleware(CORSMiddleware,
 )
 
 DATA_PATH = "data/bank-full.csv"
+df = pd.read_csv(DATA_PATH, sep=";")
 
-@app.get("/data")
+@app.get("/dataset")
 def get_data(
     page: int = Query(1, ge=1),
     page_size: int = Query(10, ge=1, le=100),
 ):
-    df = pd.read_csv(DATA_PATH, sep=";")
 
     total_records = len(df)
 

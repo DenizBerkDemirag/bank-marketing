@@ -1,0 +1,43 @@
+async function loadData(page = 1) {
+  try {
+    const response = await fetch(
+      `http://127.0.0.1:8000/dataset?page=${page}&page_size=10`,
+    );
+
+    const result = await response.json();
+
+    const tableBody = document.querySelector("#dataset-body");
+
+    tableBody.innerHTML = "";
+
+    result.data.forEach((row, index) => {
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+                <td>${(page - 1) * 10 + index + 1}</td>
+                <td>${row.age}</td>
+                <td>${row.job}</td>
+                <td>${row.marital}</td>
+                <td>${row.education}</td>
+                <td>${row.default}</td>
+                <td>${row.balance}</td>
+                <td>${row.housing}</td>
+                <td>${row.loan}</td>
+                <td>${row.contact}</td>
+                <td>${row.day}</td>
+                <td>${row.month}</td>
+                <td>${row.campaign}</td>
+                <td>${row.pdays}</td>
+                <td>${row.previous}</td>
+                <td>${row.poutcome}</td>
+                <td>${row.y}</td>
+            `;
+
+      tableBody.appendChild(tr);
+    });
+  } catch (error) {
+    console.error("Error loading data:", error);
+  }
+}
+
+loadData();
