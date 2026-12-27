@@ -1,8 +1,30 @@
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
+from contextlib import asynccontextmanager
+from pathlib import Path
+import pickle
+from api.schemas import CustomerInput
 
-app = FastAPI()
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+MODEL_PATH = BASE_DIR / "models" / "final_pipeline.pkl"
+THRESHOLD_PATH = BASE_DIR / "models" / "threshold.pkl"
+
+@asynccontextmanager
+async def lifespan(app:FastAPI):
+
+    with open(MODEL_PATH, "rb") as file:
+        app.state.model = pickle.load(file)
+    with open(THRESHOLD_PATH, "rb") as file:
+        app.state.threshold = pickle.load(file)
+    yield
+
+app = FastAPI(lifespan=lifespan)
+
+@app.get("/")
+def home():
+    return {"message": "Bank Marketing API is running"}
 
 app.add_middleware(CORSMiddleware,
     allow_origins=["*"],
@@ -10,7 +32,30 @@ app.add_middleware(CORSMiddleware,
     allow_headers=["*"],
 )
 
-DATA_PATH = "data/raw/bank-full.csv"
+@app.post("/predict")
+def predict(customer: CustomerInput):
+    try:
+        model = app.state.model
+        threshold = app.state.threshold
+
+        data = pd.DataFrame([customer.model_dump()])
+
+        probability = float(model.predict_proba(data)[0,1])
+
+        prediction = int(probability >= threshold)
+
+        return {
+            "probability": probability,
+            "prediction": prediction,
+            "threshold": threshold,
+            "result": "Likely to subscribe" if prediction == 1 else "Unlikely to subscribe"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+
+DATA_PATH = BASE_DIR / "data" / "bank-full.csv"
 df = pd.read_csv(DATA_PATH, sep=";")
 
 @app.get("/dataset")
