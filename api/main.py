@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 from contextlib import asynccontextmanager
 from pathlib import Path
-import pickle
+import joblib
 from api.schemas import CustomerInput
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -15,9 +15,9 @@ THRESHOLD_PATH = BASE_DIR / "models" / "threshold.pkl"
 async def lifespan(app:FastAPI):
 
     with open(MODEL_PATH, "rb") as file:
-        app.state.model = pickle.load(file)
+        app.state.model = joblib.load(file)
     with open(THRESHOLD_PATH, "rb") as file:
-        app.state.threshold = pickle.load(file)
+        app.state.threshold = joblib.load(file)
     yield
 
 app = FastAPI(lifespan=lifespan)
@@ -55,7 +55,8 @@ def predict(customer: CustomerInput):
 
 
 
-DATA_PATH = BASE_DIR / "data" / "bank-full.csv"
+
+DATA_PATH = BASE_DIR / "data" / "raw" / "bank-full.csv"
 df = pd.read_csv(DATA_PATH, sep=";")
 
 @app.get("/dataset")

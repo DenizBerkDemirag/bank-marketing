@@ -52,6 +52,7 @@ async function loadData(page = 1) {
     if (inputTable.children.length === 0) {
       result.columns.forEach((column) => {
         if (column === "duration") return; // Skip the 'duration' column
+        if (column === "y") return; // Skip the 'y' column
         const th = document.createElement("th");
         th.textContent = column;
         inputTable.appendChild(th);
@@ -91,47 +92,45 @@ document.querySelector("#next-btn").addEventListener("click", () => {
   }
 });
 
-document
-  .querySelector("#prediction-actions")
-  .addEventListener("click", async () => {
-    const inputFields = document.querySelectorAll(
-      ".input-table tbody input, .input-table tbody select",
-    );
-    const inputData = {};
+document.querySelector("#predict-btn").addEventListener("click", async () => {
+  const inputFields = document.querySelectorAll(
+    ".input-table tbody input, .input-table tbody select",
+  );
+  const inputData = {};
 
-    inputFields.forEach((field) => {
-      inputData[field.name] =
-        field.type === "number" ? Number(field.value) : field.value;
+  inputFields.forEach((field) => {
+    inputData[field.name] =
+      field.type === "number" ? Number(field.value) : field.value;
+  });
+
+  try {
+    const response = await fetch(`http://127.0.0.1:8000/predict`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(inputData),
     });
 
-    try {
-      const response = await fetch(`http://127.0.0.1:8000/predict`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(inputData),
-      });
+    if (!response.ok) {
+      console.error("Prediction request failed:");
+    }
 
-      if (!response.ok) {
-        console.error("Prediction request failed:");
-      }
+    const result = await response.json();
 
-      const result = await response.json();
+    const predictionResult = document.querySelector(".prediction-result");
 
-      const predictionResult = document.querySelector(".prediction-result");
+    predictionResult.innerHTML = ``;
 
-      predictionResult.innerHTML = ``;
-
-      predictionResult.innerHTML = `
-      <p><strong>Result:</strong> ${result.result}</p>
+    predictionResult.innerHTML = `
+      <p style="font-size: 20px;">${result.result}</p>
 
       <p><strong>Probability:</strong> ${result.probability}</p>
 
-      <p>Threshold: ${result.threshold}</p>
+      <p><strong>Threshold:</strong> ${result.threshold}</p>
       `;
-    } catch (error) {
-      console.error("Prediction error:", error);
-      document.querySelector(".prediction-result").textContent = error.message;
-    }
-  });
+  } catch (error) {
+    console.error("Prediction error:", error);
+    document.querySelector(".prediction-result").textContent = error.message;
+  }
+});

@@ -12,7 +12,6 @@ class CustomerInput(BaseModel):
     contact: str
     day: int
     month: str
-    duration: int
     campaign: int
     pdays: int
     previous: int
