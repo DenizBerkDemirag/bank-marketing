@@ -104,17 +104,34 @@ document
         field.type === "number" ? Number(field.value) : field.value;
     });
 
-    const response = await fetch(`http://127.0.0.1:8000/predict`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(inputData),
-    });
+    try {
+      const response = await fetch(`http://127.0.0.1:8000/predict`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(inputData),
+      });
 
-    if (!response.ok) {
-      console.error("Prediction request failed:");
+      if (!response.ok) {
+        console.error("Prediction request failed:");
+      }
+
+      const result = await response.json();
+
+      const predictionResult = document.querySelector(".prediction-result");
+
+      predictionResult.innerHTML = ``;
+
+      predictionResult.innerHTML = `
+      <p><strong>Result:</strong> ${result.result}</p>
+
+      <p><strong>Probability:</strong> ${result.probability}</p>
+
+      <p>Threshold: ${result.threshold}</p>
+      `;
+    } catch (error) {
+      console.error("Prediction error:", error);
+      document.querySelector(".prediction-result").textContent = error.message;
     }
-
-    const result = await response.json();
   });
