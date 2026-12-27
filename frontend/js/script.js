@@ -53,6 +53,7 @@ async function loadData(page = 1) {
       result.columns.forEach((column) => {
         if (column === "duration") return; // Skip the 'duration' column
         if (column === "y") return; // Skip the 'y' column
+        column = column.charAt(0).toUpperCase() + column.slice(1); // Capitalize the first letter
         const th = document.createElement("th");
         th.textContent = column;
         inputTable.appendChild(th);
@@ -68,6 +69,7 @@ async function loadData(page = 1) {
 
       result.columns.forEach((column) => {
         if (column === "duration") return; // Skip the 'duration' column
+        column = column.charAt(0).toUpperCase() + column.slice(1); // Capitalize the first letter
         const th = document.createElement("th");
         th.textContent = column;
         datasetHeader.appendChild(th);
