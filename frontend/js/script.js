@@ -6,6 +6,7 @@ async function loadData(page = 1) {
 
     const result = await response.json();
 
+    // Page information and buttons
     currentPage = result.page;
     totalPages = result.total_pages;
 
@@ -14,6 +15,7 @@ async function loadData(page = 1) {
 
     document.querySelector("#next-btn").disabled = currentPage >= totalPages;
     document.querySelector("#prev-btn").disabled = currentPage === 1;
+    // --------------
 
     const tableBody = document.querySelector("#dataset-body");
 
@@ -88,3 +90,31 @@ document.querySelector("#next-btn").addEventListener("click", () => {
     loadData(currentPage + 1);
   }
 });
+
+document
+  .querySelector("#prediction-actions")
+  .addEventListener("click", async () => {
+    const inputFields = document.querySelectorAll(
+      ".input-table tbody input, .input-table tbody select",
+    );
+    const inputData = {};
+
+    inputFields.forEach((field) => {
+      inputData[field.name] =
+        field.type === "number" ? Number(field.value) : field.value;
+    });
+
+    const response = await fetch(`http://127.0.0.1:8000/predict`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(inputData),
+    });
+
+    if (!response.ok) {
+      console.error("Prediction request failed:");
+    }
+
+    const result = await response.json();
+  });
